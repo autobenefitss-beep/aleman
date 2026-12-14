@@ -92,6 +92,7 @@ const frase = (tk, fin) => { const s = tk.join(' ').replace(/ ,/g, ','); return 
 const clave = (it) => it.t + '|' + (it.q || it.v);
 
 SETS.find((s) => s.id === 'ord').items.forEach((i) => (i.es = true));
+SETS.find((s) => s.id === 'les').items.forEach((i) => (i.fijo = true));
 
 // ---------- navegación ----------
 let tab = 'aprende';
@@ -109,7 +110,7 @@ function vAprende() {
   <div class="card prog"><div class="fila entre"><b>Tu preparación</b><span class="num">${pt} %</span></div><div class="barra"><i style="width:${pt}%"></i></div>
   <p class="suave peq">Es la media de tu mejor nota en cada ejercicio.</p></div>
   <div class="temas">${TEMAS.map((t, i) => `<button class="tema" data-i="${i}"><span class="nro">${i + 1}</span><span><b>${t.t}</b><small>${t.s}</small></span>${t.set && S.best[t.set] != null ? `<span class="nota ${S.best[t.set] >= 80 ? 'ok' : ''}">${S.best[t.set]} %</span>` : ''}${IC.ir}</button>`).join('')}</div>`;
-  main.querySelectorAll('.tema').forEach((b) => b.addEventListener('click', () => vTema(+b.dataset.i)));
+  main.querySelectorAll('.tema').forEach((b) => b.addEventListener('click', () => { vTema(+b.dataset.i); scrollTo(0, 0); }));
 }
 function vTema(i) {
   const t = TEMAS[i];

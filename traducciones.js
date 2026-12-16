@@ -1,0 +1,20 @@
+// Traducción frase a frase de las lecturas y los audios (mismo orden que el alemán)
+'use strict';
+const ESP = {
+  nina: ['Querida Sandra, ¿cómo estás?', '¡Desde hace dos semanas tengo un trabajo nuevo!', 'Ahora trabajo en un almacén grande en Colonia.', 'El primer día estaba muy nerviosa, porque todo era nuevo.', 'Pero mis compañeros son muy majos.', 'Tengo que empezar a las seis, por eso me levanto a las cuatro y media.', '¡Es duro!', 'De lunes a viernes trabajo hasta las 14 h y el fin de semana tengo libre.', 'La semana pasada conduje la carretilla elevadora, fue genial.', 'En agosto tengo vacaciones.', '¿Te gustaría venir a verme entonces?', 'Un abrazo, Nina'],
+  nordlog: ['La empresa NordLog, de Bremen, busca a partir del 1 de marzo un empleado o una empleada para el almacén.', 'Sus tareas: controlar mercancía, embalar paquetes y cargar camiones.', 'Usted tiene una FP o experiencia en logística.', 'Sabe hablar bien alemán y trabajar en equipo.', 'No hace falta carné de conducir.', 'Horario: de lunes a viernes, de 7 a 15.30 h.', 'Envíe su currículum por e-mail a la señora Krüger hasta el 15 de febrero.'],
+  karim: ['Karim nació en 1995 en Marruecos.', 'En 2010 vino a Alemania con sus padres.', 'Al principio no sabía hablar alemán y no tenía amigos.', 'Hizo un curso de alemán y estudió cada día.', 'Después de dos años ya sabía muy bien alemán.', 'De 2013 a 2016 hizo una FP de cocinero.', 'Siempre quiso tener un restaurante propio.', 'En 2021 abrió su restaurante en Leipzig.', 'Hoy trabajan allí seis personas.', 'El lunes el restaurante está cerrado.'],
+  daniel: ['Hola, me llamo Daniel Vogel.', 'Nací el 2 de abril de 1997 en Dresde.', 'De 2007 a 2015 fui allí al instituto.', 'Después estudié Economía en Leipzig.', 'En 2018 hice unas prácticas en un hotel.', 'Desde 2020 trabajo de vendedor en Berlín.', 'Hablo inglés y un poco de español.', 'En mi tiempo libre me gusta jugar al tenis.'],
+  entrevista: ['Buenos días, señor Sommer. Siéntese, por favor. ¿Tiene experiencia laboral?', 'Sí, he trabajado tres años en un almacén en Bonn.', '¿Cuáles eran sus tareas?', 'Tenía que controlar la mercancía y cargar los camiones.', '¿Y por qué le gustaría trabajar con nosotros?', 'Me gustaría trabajar en una empresa grande, porque quiero aprender más.', '¿Habla idiomas extranjeros?', 'Sí, hablo bien inglés, pero por desgracia no sé francés.', '¿Cuándo puede empezar?', 'Puedo empezar el uno de mayo.'],
+  buzon: ['Buenos días, soy la señora Winter, de la empresa TransLog.', 'Usted nos envió la semana pasada su candidatura.', 'Nos gustaría conocerle.', '¿Puede venir el jueves a las nueve y media?', 'Nuestra oficina está en la Bahnhofstraße 12, en el tercer piso.', 'Traiga su currículum, por favor.', '¿No tiene tiempo el jueves?', 'Entonces llámeme, por favor, como muy tarde el miércoles.', 'Muchas gracias y adiós.'],
+  finde: ['¡Hola, Tim! ¿Qué tal tu fin de semana?', '¡Genial! El sábado fui en tren a Hamburgo.', '¡Qué bien! ¿Qué hiciste allí?', 'Visité a mi hermana. Fuimos al museo, porque hacía mal tiempo. Por la noche comimos pescado. ¿Y tú?', 'Estuve en casa. Tenía que estudiar para el examen. El domingo tuve un poco de tiempo y vi una película.', '¿Y cuándo es el examen?', 'El viernes a las diez.'],
+  petra: ['Me llamo Petra Lehmann.', 'Antes era secretaria.', 'Tenía mucho trabajo y tenía que quedarme en la oficina cada día hasta las 18 h.', 'Ya no quería eso.', 'Hace cinco años hice un curso de informática.', 'Luego encontré un trabajo nuevo.', 'Ahora trabajo en casa y puedo empezar a las siete.', 'A partir de septiembre me gustaría trabajar solo cuatro días a la semana.'],
+};
+const parte = (s) => s.split(/(?<=[^\d][.!?])\s+(?=[A-ZÄÖÜ\d])/);
+// frases [alemán, español, voz] de cualquier texto de la web
+function paresDe(id) {
+  const f = FICHAS.find((x) => x.id === id); if (f) return f.fr;
+  const e = ESCUCHA.find((x) => x.id === id);
+  const de = e ? (e.g.length > 1 ? e.g.map((x) => x[1]) : parte(e.g[0][1])) : parte(TEXTOS[id]);
+  return de.map((d, i) => [d, ESP[id][i], e && e.g.length > 1 ? e.g[i][0] : '']);
+}
